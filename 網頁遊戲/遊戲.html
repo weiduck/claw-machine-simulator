@@ -65,25 +65,25 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
 .card button{display:block;width:100%;padding:12px;border-radius:13px;background:#FFB21E;color:#2a1500;font-size:17px;font-weight:900;box-shadow:0 4px 0 #c07d00}
 #obag{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 12px}
 #obag img{width:38px;height:38px}
-#hnd{width:auto;padding:0 10px;font-size:13px;white-space:nowrap}
-#hnd i{font-style:normal}
-#hnd.on{background:#FFB21E;color:#2a1500}
-#cam{position:absolute;left:14px;bottom:14px;width:188px;padding:6px 6px 5px}
+#bdy{width:auto;padding:0 10px;font-size:13px;white-space:nowrap}
+#bdy i{font-style:normal}
+#bdy.on{background:#FFB21E;color:#2a1500}
+#cam{position:absolute;left:14px;bottom:14px;width:min(30vw,320px);padding:7px 7px 6px}
 #cam[hidden]{display:none}
 #camv{position:relative;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#0c0618}
 #camv video,#camv canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #camv video{object-fit:cover;transform:scaleX(-1)}
 #cam.hit #camv{box-shadow:0 0 0 3px #FFD84A}
-#camt{margin-top:4px;font-size:12px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.hand #joy{display:none}
-body.hand #msg{max-width:calc(100vw - 430px)}
+#camt{margin-top:5px;font-size:clamp(13px,1.9vw,21px);font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.bsense #joy{display:none}
+body.bsense #msg{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#171029;font-size:16px;text-align:center;line-height:1.8;padding:20px}
 @media (max-width:560px){
 #stat{max-width:calc(100vw - 250px);padding:7px 10px 8px}#stat .row{flex-wrap:wrap}#stat .sp{width:100%;height:0}#gbar{min-width:26px}
 #top{gap:4px}.seg button{padding:8px 7px;font-size:12px}.ib{width:32px}
 .szs{gap:6px}.card .szs button small{font-size:10px}.card .szs button i{display:none}
 #tm{top:104px}#msg{bottom:150px;max-width:90vw}#go{width:84px;height:84px}#joy{width:116px;height:116px}
-#hnd{padding:0 7px;font-size:15px}#hnd i{display:none}#cam{width:132px;left:10px;bottom:10px;padding:5px 5px 4px}#camt{font-size:11px}body.hand #msg{max-width:90vw}}
+#bdy{padding:0 7px;font-size:15px}#bdy i{display:none}#cam{width:150px;left:10px;bottom:10px;padding:5px 5px 4px}#camt{font-size:12px}body.bsense #msg{max-width:90vw}}
 </style>
 </head>
 <body>
@@ -97,13 +97,13 @@ body.hand #msg{max-width:calc(100vw - 430px)}
   <div id="tm" class="pn"></div>
   <div id="top">
     <div class="seg" id="views"><button data-v="0" class="on">玩家</button><button data-v="1">全機</button><button data-v="2">側面</button></div>
-    <button class="ib" id="hnd" title="體感：用鏡頭看手來玩（T）">✋<i> 體感</i></button><button class="ib" id="snd" title="聲音">🔊</button><button class="ib" id="hlp" title="說明">？</button>
+    <button class="ib" id="bdy" title="體感：用鏡頭看身體來玩（T）">🧍<i> 體感</i></button><button class="ib" id="snd" title="聲音">🔊</button><button class="ib" id="hlp" title="說明">？</button>
   </div>
   <div class="seg" id="sizes"></div>
   <div id="toast"></div>
   <div id="msg" class="pn">投 10 元開始</div>
   <div id="joy"><div id="knob"></div></div>
-  <div id="cam" class="pn" hidden><div id="camv"><video id="hvid" muted playsinline></video><canvas id="hcv" width="320" height="240"></canvas></div><div id="camt"></div></div>
+  <div id="cam" class="pn" hidden><div id="camv"><video id="bvid" muted playsinline></video><canvas id="bcv" width="320" height="240"></canvas></div><div id="camt"></div></div>
   <div id="btns"><button id="coin">投幣<small>10 元</small></button><button id="go">下爪</button></div>
   <div id="help" class="ov">
     <div class="card">
@@ -115,7 +115,7 @@ body.hand #msg{max-width:calc(100vw - 430px)}
         <li><span class="k">←↑↓→</span>／<span class="k">WASD</span> 或左下搖桿：移動爪子（↑ 是往裡面）</li>
         <li><span class="k">空白鍵</span> 或綠色按鈕：下爪</li>
         <li>下降途中再按一次：爪子當場收爪（二收）</li>
-        <li><span class="k">T</span> 或右上角 ✋：體感。張開手在鏡頭前移動爪子，握拳一下＝投幣／下爪／收爪（影像只在瀏覽器裡算，不上傳）</li>
+        <li><span class="k">T</span> 或右上角 🧍：體感。正面站在鏡頭前，蹲一下＝投幣／下爪／收爪，身體往前後左右傾＝移動爪子（影像只在瀏覽器裡算，不上傳）</li>
         <li>紅色光點就是落點；按「側面」可以看前後有沒有對準</li>
         <li>爪子停下來還會晃，等它穩了再下爪比較準</li>
         <li>累計投到 100 元還沒夾到，那一次夾力全開（保夾）</li>
@@ -556,6 +556,7 @@ function sfx(n){
 
 // ================= 介面 =================
 let toastT=0;
+const bw=(a,b)=>document.body.classList.contains('bsense')?b:a;   // 體感開著的時候，提示字換成身體的說法
 function toast(s,ms){const e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||1500);}
 function msg(s){$('msg').textContent=s;$('msg').style.display=s?'':'none';}
 function hud(){$('money').textContent=S.money;$('won').textContent=S.won;const g=Math.min(S.since,GUAR);$('gbar').firstElementChild.style.width=(g/GUAR*100)+'%';
@@ -576,7 +577,7 @@ function popOut(b){
 function go(s){S.state=s;S.t=0;}
 function startPlay(){
   S.credits--;S.since+=PRICE;S.strong=S.since>=GUAR;S.timer=TIME;S.cycleWon=false;S.slipped=false;S.second=false;S.early=false;S.plays++;IN.drop=false;go('play');hud();
-  msg('移動爪子，對準後按「下爪」');if(S.strong)toast('保夾啟動：這次夾力全開！',1800);
+  msg(bw('移動爪子，對準後按「下爪」','身體傾斜移動爪子，對準後蹲一下'));if(S.strong)toast('保夾啟動：這次夾力全開！',1800);
 }
 function insertCoin(){
   if(S.over)return;
@@ -591,7 +592,7 @@ function pressGo(){
   else if(S.state==='descend'){if(S.t>0.1){S.second=true;toClose();toast('二收！',700);}}   // 二收：下降途中再按一次，爪子停在那個高度當場收爪
   else if(S.state==='idle')toast(S.money>=PRICE?'先投 10 元':'零用錢花完了');
 }
-function beginDrop(){IN.drop=false;S.blockT=0;go('descend');sfx('drop');msg('下爪中…再按一次就收爪（二收）');}
+function beginDrop(){IN.drop=false;S.blockT=0;go('descend');sfx('drop');msg(bw('下爪中…再按一次就收爪（二收）','下爪中…再蹲一下就收爪（二收）'));}
 const cupOf=b=>-172*CS+Math.sqrt(Math.max(0,(b.r+4)*(b.r+4)-1600*CS*CS));   // 獎品被收起來的爪子兜住時，球心比線圈底低多少
 function toClose(){   // 落到底、被擋住或二收：記下每顆獎品離爪心多遠，夾力用這個算
   const lz=CZ0-PIVZ-S.d-130*CS,cz=CZ0-S.d;S.early=false;
@@ -623,7 +624,7 @@ function endCycle(){
   if(fieldCount()<=REFILL){scatter(NBALL-fieldCount(),true);toast('補貨囉！');}
   hud();
   if(S.credits>0)startPlay();
-  else{go('idle');if(S.money<PRICE)setTimeout(gameOver,900);else msg('投 10 元再玩一次（按 C 或「投幣」）');}
+  else{go('idle');if(S.money<PRICE)setTimeout(gameOver,900);else msg(bw('投 10 元再玩一次（按 C 或「投幣」）','蹲一下，投 10 元再玩一次'));}
 }
 function gameOver(){if(S.over||S.state!=='idle'||S.credits>0)return;S.over=true;$('oplays').textContent=S.plays;$('owon').textContent=S.won;$('over').hidden=false;msg('');}
 const KEEP={};                       // 每台各自的保夾累計（換機台不會把別台投的錢算進來）
@@ -636,7 +637,7 @@ function reset(){                    // 整場重來：零用錢 300、夾到的
   clearField();for(const k in KEEP)delete KEEP[k];
   Object.assign(S,{money:300,won:0,since:0,plays:0,over:false});
   $('bag').innerHTML='';$('obag').innerHTML='';$('over').hidden=true;
-  spawnField();hud();msg('投 10 元開始（按 C 或「投幣」）');
+  spawnField();hud();msg(bw('投 10 元開始（按 C 或「投幣」）','蹲一下，投 10 元開始'));
 }
 function sizeUI(){document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===SIZE));}
 function swapMachine(key){clearField();applySize(key);buildMachine();setView(curView);sizeUI();}
@@ -696,7 +697,7 @@ addEventListener('keydown',e=>{
   if(e.repeat)return;keys[e.code]=1;audioInit();
   if(!$('help').hidden){if(e.code==='Space'||e.code==='Enter')startGame();return;}
   if(e.code==='Space'||e.code==='Enter')pressGo();else if(e.code==='KeyC')insertCoin();
-  else if(e.code==='Digit1')setView(0);else if(e.code==='Digit2')setView(1);else if(e.code==='Digit3')setView(2);else if(e.code==='KeyM')mute();else if(e.code==='KeyT')handToggle();
+  else if(e.code==='Digit1')setView(0);else if(e.code==='Digit2')setView(1);else if(e.code==='Digit3')setView(2);else if(e.code==='KeyM')mute();else if(e.code==='KeyT')bodyToggle();
 });
 addEventListener('keyup',e=>{keys[e.code]=0;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;});
@@ -712,7 +713,7 @@ $('coin').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();inse
 function mute(){muted=!muted;$('snd').textContent=muted?'🔇':'🔊';if(MG)MG.gain.value=muted?0:0.6;}
 $('snd').addEventListener('click',()=>{audioInit();mute();});
 $('hlp').addEventListener('click',()=>{$('help').hidden=false;});
-$('hnd').addEventListener('click',()=>{audioInit();handToggle();canvas.focus();});
+$('bdy').addEventListener('click',()=>{audioInit();bodyToggle();canvas.focus();});
 function startGame(){$('help').hidden=true;audioInit();canvas.focus();}
 $('start').addEventListener('click',startGame);
 $('again').addEventListener('click',()=>{audioInit();reset();canvas.focus();});
@@ -724,99 +725,120 @@ for(const k of D.order){const e=D.sizes[k];   // 選尺寸：右上角一排小�
     b.addEventListener('click',()=>{audioInit();if(id==='pick')setSize(k);else{resetOn(k);canvas.focus();}});$(id).appendChild(b);}
 }
 
-// ================= 體感（鏡頭看手）=================
-// 張開手在鏡頭前移動＝搖桿：手在虛線框裡的位置，對應爪子在機台裡的位置（左右照鏡子的方向，手往上＝往裡面）。
-// 握拳一下＝按一下當下該按的那顆：還沒投幣是投幣，移動中是下爪，下降中是收爪（二收）。要先張開再握才算下一次。
-// 影像只在這個瀏覽器裡算，不上傳、不存檔。追蹤用的函式庫和模型（MediaPipe Hand Landmarker）第一次開體感時才從網路抓。
-// 版本和 All You Can Run 的體感一樣用 0.10.21。下面的門檻和範圍都是自己設的。
-const MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21',MPH='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-const HZ={cx:0.5,cy:0.5,w:0.5,h:0.5};   // 手的活動框，佔鏡頭畫面的比例（中心、寬、高）
-const H_FIST=1.15,H_OPEN=1.5,H_ARM=120,H_LOST=400,H_TAU=0.07;   // 握拳／張開的門檻、要張開多久（毫秒）才算下一次握拳、多久沒看到手算跟丟（毫秒）、位置平滑（秒）
-const HBONE=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
-const HD={on:false,busy:false,ok:false,has:false,gen:0,lm:null,vid:null,stream:null,lastV:-1,asp:4/3,pts:null,u:0.5,v:0.5,curl:2,fist:false,fn:0,armed:false,openAt:0,seenT:0,hitT:0,ix:0,iy:0,mx:false,my:false,msg:null,n:0,presses:0,test:null};
-let handLib=null;
-function handCan(){try{const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return false;const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('camera'))return false;return true;}catch(e){return false;}}
-function handMsg(s){if(HD.msg!==s){HD.msg=s;$('camt').textContent=s;}}
-function handLose(){HD.ok=HD.has=HD.fist=HD.armed=false;HD.fn=0;HD.openAt=0;HD.pts=null;}
-function handStop(){HD.on=false;handLose();HD.ix=HD.iy=0;HD.mx=HD.my=false;
-  if(HD.stream){HD.stream.getTracks().forEach(t=>t.stop());HD.stream=null;}$('hvid').srcObject=null;HD.vid=null;
-  $('hnd').classList.remove('on');$('cam').hidden=true;$('cam').classList.remove('hit');document.body.classList.remove('hand');handMsg('');}
-async function handStart(){
-  if(HD.busy||HD.on)return;
-  if(!HD.test&&!handCan()){toast('這個視窗開不了鏡頭，請改用線上版',3200);return;}
-  const gen=++HD.gen,dead=()=>gen!==HD.gen,v=$('hvid');HD.busy=true;$('hnd').classList.add('on');$('cam').hidden=false;document.body.classList.add('hand');handMsg('開鏡頭中…');
+// ================= 體感（鏡頭看身體）=================
+// 正面站在鏡頭前，鏡頭要看得到兩邊肩膀（看得到屁股更準）。站直不動約 1 秒，記下站直的樣子當基準。
+// 蹲一下＝按一下當下該按的那顆：還沒投幣是投幣，移動中是下爪，下降中是收爪（二收）。要先站起來再蹲才算下一次。
+// 身體往左右倒＝爪子往左右（照鏡子的方向）。身體往前靠（離鏡頭近，肩膀在畫面裡變寬）＝爪子往裡面，往後＝往外。倒越多走越快。
+// 影像只在這個瀏覽器裡算，不上傳、不存檔。追蹤用的函式庫和模型（MediaPipe Pose Landmarker）第一次開體感時才從網路抓。
+// 版本和 All You Can Run 的體感一樣用 0.10.21，左右傾和蹲的算法也照那邊。下面的門檻都是自己設的。
+const MPV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21',MPM='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const B_SQ=0.32,B_UP=0.22;       // 蹲：肩膀比站直低超過 0.32 個肩寬算蹲下，回到 0.22 以內算站起來
+const B_A0=3,B_A1=14;            // 左右：歪 3° 以內不動，14° 全速
+const B_Q0=0.035,B_Q1=0.10;      // 前後：肩寬變化 3.5% 以內不動，10% 全速
+const B_TAU=0.12,B_LOST=400,B_CAL=800,B_HOLD=250;   // 平滑（秒）、多久沒看到人算跟丟、站好不動多久算校正好、蹲完站起來後搖桿再等多久（都是毫秒）
+const BD={on:false,busy:false,ok:false,gen:0,lm:null,vid:null,stream:null,lastV:-1,asp:4/3,pts:null,hip:false,cal:null,c0:null,offT:0,stillT:0,still:null,
+  sq:false,sn:0,rel:0,rs:0,a:0,q:1,jx:0,jy:0,ix:0,iy:0,gateT:0,seenT:0,hitT:0,msg:null,n:0,presses:0,test:null};
+let bodyLib=null;
+function bodyCan(){try{const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return false;const fp=document.featurePolicy||document.permissionsPolicy;if(fp&&fp.allowsFeature&&!fp.allowsFeature('camera'))return false;return true;}catch(e){return false;}}
+function bodyMsg(s){if(BD.msg!==s){BD.msg=s;$('camt').textContent=s;}}
+function bodyLose(){BD.ok=BD.sq=false;BD.sn=0;BD.jx=BD.jy=0;BD.pts=null;BD.c0=null;}
+function bodyStop(){BD.on=false;bodyLose();BD.cal=null;BD.ix=BD.iy=0;
+  if(BD.stream){BD.stream.getTracks().forEach(t=>t.stop());BD.stream=null;}$('bvid').srcObject=null;BD.vid=null;
+  $('bdy').classList.remove('on');$('cam').hidden=true;$('cam').classList.remove('hit');document.body.classList.remove('bsense');bodyMsg('');}
+async function bodyStart(){
+  if(BD.busy||BD.on)return;
+  if(!BD.test&&!bodyCan()){toast('這個視窗開不了鏡頭，請改用線上版',3200);return;}
+  const gen=++BD.gen,dead=()=>gen!==BD.gen,v=$('bvid');BD.busy=true;$('bdy').classList.add('on');$('cam').hidden=false;document.body.classList.add('bsense');bodyMsg('開鏡頭中…');
   let stream=null,step='cam',lib=null;
   try{
-    stream=HD.test?await HD.test():await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
+    stream=BD.test?await BD.test():await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},facingMode:'user'},audio:false});
     if(dead())throw 0;
     v.srcObject=stream;await v.play();
     if(dead())throw 0;
-    HD.asp=v.videoWidth/v.videoHeight||4/3;$('camv').style.aspectRatio=String(HD.asp);$('hcv').height=Math.round(320/HD.asp);
-    step='lib';handMsg('載入追蹤模型…');
-    if(!handLib)handLib=(async()=>{const m=await import(MPV+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(MPV+'/wasm');
-      const mk=d=>m.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MPH,delegate:d},runningMode:'VIDEO',numHands:1});
+    BD.asp=v.videoWidth/v.videoHeight||4/3;$('camv').style.aspectRatio=String(BD.asp);$('bcv').height=Math.round(320/BD.asp);
+    step='lib';bodyMsg('載入追蹤模型…');
+    if(!bodyLib)bodyLib=(async()=>{const m=await import(MPV+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(MPV+'/wasm');
+      const mk=d=>m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MPM,delegate:d},runningMode:'VIDEO',numPoses:1});
       try{return await mk('GPU');}catch(e){return await mk('CPU');}})();
-    lib=handLib;const lm=await lib;
+    lib=bodyLib;const lm=await lib;
     if(dead())throw 0;
-    handLose();HD.stream=stream;stream=null;HD.vid=v;HD.lm=lm;HD.lastV=-1;HD.seenT=0;HD.on=true;
-    toast('體感開了：張開手移動，握拳＝按按鈕',2800);
+    bodyLose();BD.cal=null;BD.stream=stream;stream=null;BD.vid=v;BD.lm=lm;BD.lastV=-1;BD.seenT=0;BD.on=true;
+    toast('體感開了：蹲一下＝按按鈕，身體傾斜＝移動',3200);if(S.state==='idle'&&!S.over&&$('help').hidden&&S.money>=PRICE)msg('蹲一下，投 10 元');
   }catch(e){
-    if(stream)stream.getTracks().forEach(t=>t.stop());if(e!==0&&lib&&handLib===lib)handLib=null;
-    if(gen===HD.gen){handStop();if(e!==0){const n=e&&e.name;console.warn('體感',e);
+    if(stream)stream.getTracks().forEach(t=>t.stop());if(e!==0&&lib&&bodyLib===lib)bodyLib=null;
+    if(gen===BD.gen){bodyStop();if(e!==0){const n=e&&e.name;console.warn('體感',e);
       toast(step==='lib'?'體感開不起來：追蹤模型載入失敗（要連網路）':n==='NotFoundError'||n==='OverconstrainedError'?'找不到鏡頭':n==='NotReadableError'?'鏡頭被別的程式佔用':'開不了鏡頭：沒有允許使用相機',3200);}}
-  }finally{if(gen===HD.gen)HD.busy=false;}
+  }finally{if(gen===BD.gen)BD.busy=false;}
 }
-function handToggle(){if(HD.busy){HD.gen++;HD.busy=false;handStop();toast('體感：關',1200);}else if(HD.on){handStop();toast('體感：關',1200);}else handStart();}
-function handPress(){   // 握拳＝按一下當下該按的那顆
-  HD.presses++;
+function bodyToggle(){if(BD.busy){BD.gen++;BD.busy=false;bodyStop();toast('體感：關',1200);}else if(BD.on){bodyStop();toast('體感：關',1200);}else bodyStart();}
+function bodyPress(){   // 蹲一下＝按一下當下該按的那顆
+  BD.presses++;
   if(!$('help').hidden||S.over)return;
   if(S.state==='idle')insertCoin();else if(S.state==='play'||S.state==='descend')pressGo();
 }
-// 把一格的手部關鍵點換成操控。lm：21 個點（x、y 是畫面比例，沒有左右鏡射），沒看到手給 null；wl：同樣 21 點的立體座標（可以沒有）；asp：畫面寬高比；now：毫秒
-function handFeed(lm,wl,asp,now){
-  HD.n++;
-  if(!lm){HD.pts=null;if(HD.ok&&now-HD.seenT>H_LOST)handLose();return;}
-  const first=!HD.ok,dt=Math.min(0.2,Math.max(0,(now-HD.seenT)/1000));HD.seenT=now;HD.ok=true;HD.pts=lm;HD.asp=asp;
-  // 握得多緊：四根手指各算「指尖到手腕」除以「指根到手腕」，取平均。量範例照片：張開 1.72、比 YA 1.37、比一 1.04、比讚 0.94、握拳 0.81
-  // 平均夠小、而且沒有任何一根手指是伸直的，才算握拳（比一不算；比讚四指都收著，算）
-  const P=wl||lm,kx=wl?1:asp,dd=(a,b)=>hyp((P[a].x-P[b].x)*kx,P[a].y-P[b].y,wl?P[a].z-P[b].z:0);
-  let c=0,mx=0;for(let f=0;f<4;f++){const q=dd(8+4*f,0)/Math.max(1e-6,dd(5+4*f,0));c+=q;if(q>mx)mx=q;}c/=4;HD.curl=c;const fs=c<H_FIST&&mx<H_OPEN;
-  const was=HD.fist;
-  if(first){HD.fist=fs;HD.fn=0;}
-  else if(!HD.fist){if(fs){if(++HD.fn>=2)HD.fist=true;}else HD.fn=0;}   // 連續兩格都握著才算
-  else if(c>H_OPEN){HD.fist=false;HD.fn=0;}
-  if(c>H_OPEN){if(!HD.openAt)HD.openAt=now;if(now-HD.openAt>=H_ARM)HD.armed=true;}else HD.openAt=0;
-  if(HD.fist&&!was&&!first&&HD.armed){HD.armed=false;HD.hitT=now;handPress();}
-  // 手在哪：手腕和四根手指根部的平均（握拳時這幾點幾乎不動）。握著的時候目標不動，張開才繼續跟
-  if(!HD.fist&&c>=H_FIST){let x=0,y=0;for(const i of [0,5,9,13,17]){x+=lm[i].x;y+=lm[i].y;}
-    const u=clamp((1-x/5-HZ.cx)/HZ.w+0.5,0,1),v=clamp(0.5-(y/5-HZ.cy)/HZ.h,0,1),a=HD.has?1-Math.exp(-dt/H_TAU):1;
-    HD.u+=(u-HD.u)*a;HD.v+=(v-HD.v)*a;HD.has=true;}
+// 把一格的身體關鍵點換成操控。lm：33 個點（x、y 是畫面比例，沒有左右鏡射；11、12 左右肩，23、24 左右屁股），沒看到人給 null；asp：畫面寬高比；now：毫秒
+function bodyFeed(lm,asp,now){
+  BD.n++;
+  const inF=p=>!!p&&p.x>-0.05&&p.x<1.05&&p.y>-0.05&&p.y<1.05,vis=p=>inF(p)&&(p.visibility==null||p.visibility>0.5);
+  const L=lm&&lm[11],R=lm&&lm[12],sw=vis(L)&&vis(R)?Math.hypot((L.x-R.x)*asp,L.y-R.y):0;   // 肩寬（單位：畫面高度）
+  if(sw<0.05){BD.pts=null;if(BD.ok&&now-BD.seenT>B_LOST)bodyLose();return;}
+  const back=!BD.ok,gap=now-BD.seenT,dt=Math.min(0.2,Math.max(0,gap/1000));BD.seenT=now;BD.ok=true;BD.pts=lm;BD.asp=asp;
+  if(back&&gap>2500)BD.cal=null;   // 離開超過 2.5 秒：回來要重新站好
+  const HL=lm[23],HR=lm[24],hip=vis(HL)&&vis(HR),mx=(L.x+R.x)/2*asp,my=(L.y+R.y)/2;BD.hip=hip;
+  let ang=Math.atan2(L.y-R.y,Math.abs(L.x-R.x)*asp)*57.2958;   // 肩線歪幾度：往自己的左邊倒為正
+  if(hip){const hx=(HL.x+HR.x)/2*asp,hy=(HL.y+HR.y)/2;if(hy>my)ang=(ang+Math.atan2(mx-hx,hy-my)*57.2958)/2;}   // 看得到屁股：和上半身歪幾度取平均
+  if(!BD.cal){   // 校正：站好不動 0.8 秒（位置變動小於 0.12 個肩寬、大小變動小於 8%），取這段時間的平均
+    const c=BD.c0;BD.sq=false;BD.sn=0;BD.rel=0;BD.jx=BD.jy=0;
+    if(!c||Math.abs(my-c.my)>0.12*c.sw||Math.abs(mx-c.mx)>0.12*c.sw||Math.abs(sw/c.sw-1)>0.08)BD.c0={my,mx,sw,t:now,n:1,sy:my,ss:sw,sa:ang};
+    else{c.n++;c.sy+=my;c.ss+=sw;c.sa+=ang;
+      if(now-c.t>=B_CAL){BD.cal={my:c.sy/c.n,sw:c.ss/c.n,ang:clamp(c.sa/c.n,-6,6)};BD.c0=null;BD.a=0;BD.q=1;BD.rs=0;BD.offT=0;BD.still=null;BD.gateT=now;}}
+    return;}
+  const C=BD.cal,q=sw/C.sw,rel=(my-C.my)/C.sw,a=ang-C.ang;   // q：肩寬是站直時的幾倍；rel：肩膀比站直低幾個肩寬；a：比站直多歪幾度
+  if(q<0.7||q>1.43){if(!BD.offT)BD.offT=now;else if(now-BD.offT>800){BD.cal=null;BD.c0=null;BD.sq=false;BD.jx=BD.jy=0;return;}}else BD.offT=0;   // 離鏡頭的距離差太多：重新站好
+  // 蹲：連續兩格都低於門檻才算。一出現就是蹲著不算按
+  const was=BD.sq;BD.rel=rel;
+  if(back){BD.sq=rel>B_SQ;BD.sn=0;BD.rs=rel;}
+  else if(!BD.sq){if(rel>B_SQ){if(++BD.sn>=2){BD.sq=true;BD.sn=0;}}else BD.sn=0;}
+  else if(rel<B_UP)BD.sq=false;
+  if(BD.sq&&!was&&!back){BD.hitT=now;bodyPress();}
+  // 搖桿：蹲著、正在往下掉（rel 比它的平滑值多 0.08 以上）、剛站起來 0.25 秒內都不動，免得蹲的時候爪子跑掉
+  BD.rs+=(rel-BD.rs)*(back?1:1-Math.exp(-dt/0.25));
+  if(BD.sq||rel>B_UP||rel-BD.rs>0.08)BD.gateT=now;
+  const k=back?1:1-Math.exp(-dt/B_TAU);BD.a+=(a-BD.a)*k;BD.q+=(q-BD.q)*k;
+  if(now-BD.gateT<B_HOLD&&!back||BD.sq)BD.jx=BD.jy=0;
+  else{const aa=Math.abs(BD.a),dq=BD.q-1,q0=B_Q0+0.002*aa;   // 往旁邊倒的時候肩寬量得比較不準，前後的不動範圍跟著放寬一點
+    BD.jx=-Math.sign(BD.a)*clamp((aa-B_A0)/(B_A1-B_A0),0,1);   // 往螢幕左邊倒＝往左
+    BD.jy=Math.sign(dq)*clamp((Math.abs(dq)-q0)/(B_Q1-B_Q0),0,1);}   // 靠近鏡頭＝往裡面
+  // 基準跟著人修：站得比基準高，基準很快往上跟（站直就是最高）；站直沒動作時慢慢跟；同一個姿勢停 1.5 秒也當成新的站直高度
+  if(rel<-0.02)C.my+=(my-C.my)*(1-Math.exp(-dt/0.6));
+  else if(rel<0.2&&!BD.sq&&Math.abs(a)<B_A0&&Math.abs(q-1)<B_Q0){const k4=1-Math.exp(-dt/4);C.my+=(my-C.my)*k4;C.sw+=(sw-C.sw)*k4;C.ang+=(clamp(ang,-6,6)-C.ang)*k4;}
+  const s=BD.still;
+  if(!s||Math.abs(my-s.my)>0.06*C.sw||Math.abs(sw/s.sw-1)>0.04)BD.still={my,sw,t:now};
+  else if(now-s.t>1500&&rel>0.12){C.my=my;BD.still=null;}
 }
-function handUpd(now){   // 每一格畫面：讀鏡頭的新畫面，算出要把爪子往哪邊推（HD.ix、HD.iy，和搖桿一樣是 -1～1）
-  HD.ix=HD.iy=0;if(!HD.on){HD.mx=HD.my=false;return;}
-  const v=HD.vid;
-  if(v&&HD.lm&&v.readyState>=2&&v.currentTime!==HD.lastV){HD.lastV=v.currentTime;let r=null;
-    try{r=HD.lm.detectForVideo(v,now);}catch(e){console.warn('體感',e);}
-    handFeed(r&&r.landmarks&&r.landmarks[0]||null,r&&r.worldLandmarks&&r.worldLandmarks[0]||null,v.videoWidth/v.videoHeight||4/3,now);}
-  else if(HD.ok&&now-HD.seenT>H_LOST)handLose();
-  if(HD.ok&&HD.has&&S.state==='play'){   // 爪子追手指的位置：離得遠全速，快到了減速，差 2 mm 內就停（停了以後要差到 6 mm 才再動，免得抖）
-    const D=VMAX*VMAX/ACC*1.1,ex=X0+HD.u*(X1-X0)-S.x,ey=Y0+HD.v*(Y1-Y0)-S.y;
-    HD.mx=Math.abs(ex)>(HD.mx?2:6);HD.my=Math.abs(ey)>(HD.my?2:6);
-    if(HD.mx)HD.ix=clamp(ex/D,-1,1);if(HD.my)HD.iy=clamp(ey/D,-1,1);
-  }else HD.mx=HD.my=false;
-  handMsg(!HD.ok?'把手放到鏡頭前':!$('help').hidden?'先按「開始玩」':S.over?'零用錢花完了':S.state==='idle'?'握拳＝投幣'
-    :S.state==='play'?(HD.fist?'張開手才能移動':'移動手・握拳＝下爪'):S.state==='descend'?'再握拳＝收爪（二收）':'等爪子回來…');
+function bodyUpd(now){   // 每一格畫面：讀鏡頭的新畫面，算出要把爪子往哪邊推（BD.ix、BD.iy，和搖桿一樣是 -1～1）
+  BD.ix=BD.iy=0;if(!BD.on)return;
+  const v=BD.vid;
+  if(v&&BD.lm&&v.readyState>=2&&v.currentTime!==BD.lastV){BD.lastV=v.currentTime;let r=null;
+    try{r=BD.lm.detectForVideo(v,now);}catch(e){console.warn('體感',e);}
+    bodyFeed(r&&r.landmarks&&r.landmarks[0]||null,v.videoWidth/v.videoHeight||4/3,now);}
+  else if(BD.ok&&now-BD.seenT>B_LOST)bodyLose();
+  if(BD.ok&&BD.cal&&S.state==='play'){BD.ix=BD.jx;BD.iy=BD.jy;}
+  bodyMsg(!BD.ok?'正面站，要看得到肩膀':!BD.cal?'站直別動…':!$('help').hidden?'先按「開始玩」':S.over?'零用錢花完了':S.state==='idle'?'蹲一下＝投幣'
+    :S.state==='play'?(BD.sq?'站起來才能移動':'傾斜＝移動・蹲＝下爪'):S.state==='descend'?'再蹲＝收爪（二收）':'等爪子回來…');
 }
-function handDraw(now){   // 小畫面上疊：虛線框（手的活動範圍）、黃圈（爪子現在的位置）、手的骨架和手心的點（綠＝張開，紅＝握拳）
-  const cv=$('hcv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
-  const zx=(HZ.cx-HZ.w/2)*W,zy=(HZ.cy-HZ.h/2)*H,zw=HZ.w*W,zh=HZ.h*H;
-  g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.8)';g.setLineDash([7,5]);g.strokeRect(zx,zy,zw,zh);g.setLineDash([]);
-  g.strokeStyle='#FFD84A';g.lineWidth=3;g.beginPath();g.arc(zx+(S.x-X0)/(X1-X0)*zw,zy+(1-(S.y-Y0)/(Y1-Y0))*zh,9,0,6.3);g.stroke();
-  const p=HD.ok&&HD.pts;
-  if(p){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2;g.beginPath();for(const[a,b]of HBONE){g.moveTo((1-p[a].x)*W,p[a].y*H);g.lineTo((1-p[b].x)*W,p[b].y*H);}g.stroke();
-    let x=0,y=0;for(const i of [0,5,9,13,17]){x+=p[i].x;y+=p[i].y;}
-    g.fillStyle=HD.fist?'#ff4d6d':'#3fe07a';g.strokeStyle='#fff';g.beginPath();g.arc((1-x/5)*W,y/5*H,HD.fist?13:9,0,6.3);g.fill();g.stroke();}
-  $('cam').classList.toggle('hit',now-HD.hitT<260);
+function bodyDraw(now){   // 小畫面上疊：虛線（肩膀蹲到這條線下面就算按）、肩膀和上半身的骨架、肩膀中間的點（綠＝站著，紅＝蹲下）、右下角的搖桿
+  const cv=$('bcv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
+  const p=BD.ok&&BD.pts,C=BD.cal;
+  if(p&&C){const y=(C.my+B_SQ*C.sw)*H;g.lineWidth=2;g.strokeStyle=BD.sq?'#ff4d6d':'rgba(255,255,255,.9)';g.setLineDash([7,5]);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.setLineDash([]);
+    g.font='bold 13px sans-serif';g.fillStyle='#fff';g.shadowColor='#000';g.shadowBlur=4;g.fillText('肩膀蹲到線下＝按',6,Math.min(H-6,y+16));g.shadowBlur=0;}
+  if(p){const X=i=>(1-p[i].x)*W,Y=i=>p[i].y*H;
+    g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.moveTo(X(11),Y(11));g.lineTo(X(12),Y(12));
+    if(BD.hip){g.lineTo(X(24),Y(24));g.lineTo(X(23),Y(23));g.lineTo(X(11),Y(11));}g.stroke();
+    g.fillStyle=BD.sq?'#ff4d6d':C?'#3fe07a':'#FFD84A';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc((X(11)+X(12))/2,(Y(11)+Y(12))/2,BD.sq?12:8,0,6.3);g.fill();g.stroke();}
+  if(C){const cx=W-34,cy=H-34;g.fillStyle='rgba(12,6,24,.55)';g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;g.beginPath();g.arc(cx,cy,26,0,6.3);g.fill();g.stroke();
+    g.fillStyle='#FFD84A';g.beginPath();g.arc(cx+BD.jx*18,cy-BD.jy*18,8,0,6.3);g.fill();}
+  $('cam').classList.toggle('hit',now-BD.hitT<260);
 }
 
 // ================= 鏡頭 =================
@@ -890,14 +912,14 @@ reset();sizeUI();setDisp('00');
 let last=performance.now(),acc=0;const DBG={paused:false};
 function frame(now){
   const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
-  handUpd(now);
-  IN.x=clamp((keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+IN.jx+HD.ix,-1,1);
-  IN.y=clamp((keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)+IN.jy+HD.iy,-1,1);
+  bodyUpd(now);
+  IN.x=clamp((keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+IN.jx+BD.ix,-1,1);
+  IN.y=clamp((keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)+IN.jy+BD.iy,-1,1);
   if(!DBG.paused){acc+=dt;let n=0;while(acc>=HS&&n<14){tick(HS);acc-=HS;n++;}if(n>=14)acc=0;}
-  visuals(dt,now);if(HD.on||HD.busy)handDraw(now);renderer.render(scene,cam);requestAnimationFrame(frame);
+  visuals(dt,now);if(BD.on||BD.busy)bodyDraw(now);renderer.render(scene,cam);requestAnimationFrame(frame);
 }
 // 測試用：在主控台可以快轉、自動瞄準
-window.__game={S,IN,DBG,HD,HZ,handFeed,handStart,handStop,handToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
+window.__game={S,IN,DBG,BD,bodyFeed,bodyStart,bodyStop,bodyToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
   dmaxAt(p){return dropMax(p);},tipX(){const lz=CZ0-PIVZ-S.d-130*CS;return [cpx(0,lz),cpy(0,lz)];},
   get dims(){return{SIZE,OPEN,VDOWN,CS,PS,HMX,X0,X1,Y0,Y1,YC,ZFL,FTOP,HOLE_X,HOLE_Y,WX,WY0,WY1,CZ0,CZ1,PIVZ,SL0,NBALL,REFILL,VMAX,NEAR};},
   fast(sec){const n=Math.round(sec*240);for(let i=0;i<n;i++)tick(HS);},
