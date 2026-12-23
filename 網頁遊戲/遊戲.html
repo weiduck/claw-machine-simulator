@@ -100,6 +100,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
         <li><span class="k">C</span> 或「投幣」：投 10 元，倒數 30 秒</li>
         <li><span class="k">←↑↓→</span>／<span class="k">WASD</span> 或左下搖桿：移動爪子（↑ 是往裡面）</li>
         <li><span class="k">空白鍵</span> 或綠色按鈕：下爪</li>
+        <li>下降途中再按一次：爪子當場收爪（二收）</li>
         <li>紅色光點就是落點；按「側面」可以看前後有沒有對準</li>
         <li>爪子停下來還會晃，等它穩了再下爪比較準</li>
         <li>累計投到 100 元還沒夾到，那一次夾力全開（保夾）</li>
@@ -394,9 +395,9 @@ function iconURL(t,cc){
 
 // ================= 物理（自己寫的球體物理，單位 mm、秒）=================
 const G=-9810,HS=1/240;
-const OPEN=0.42,LOOSE=0.24,VDOWN=210,VUP=190,GUAR=100,PRICE=10,TIME=30;
+const OPEN=0.42,LOOSE=0.24,VDOWN=210,VUP=190,GUAR=100,PRICE=10,TIME=30,PINCH=1200;
 const S={x:HMX,y:YC,vx:0,vy:0,d:0,phi:OPEN,thx:0,thy:0,wx:0,wy:0,state:'idle',t:0,sim:0,money:300,credits:0,won:0,since:0,timer:0,
-  held:null,strong:false,failAt:-1,loose:0,blockT:0,cycleWon:false,slipped:false,plays:0,over:false,party:0,grabQ:0};
+  held:null,strong:false,failAt:-1,loose:0,blockT:0,cycleWon:false,slipped:false,plays:0,over:false,party:0,grabQ:0,second:false,early:false};
 const IN={x:0,y:0,jx:0,jy:0,drop:false};
 let balls=[];
 const K=[];for(let i=0;i<24;i++)K.push({ax:0,ay:0,az:0,bx:0,by:0,bz:0,r:0});
@@ -431,7 +432,7 @@ function hitK(b,c,cap){
   const dx=b.x-(c.ax+abx*t),dy=b.y-(c.ay+aby*t),dz=b.z-(c.az+abz*t),rr=b.r+c.r,d2=dx*dx+dy*dy+dz*dz;
   if(d2>=rr*rr)return 0;
   const d=Math.sqrt(d2)||1e-6,pen=rr-d;
-  if(cap>0){const m=Math.min(pen,cap)/d;b.x+=dx*m;b.y+=dy*m;b.z+=dz*m;b.bc=true;}
+  if(cap>0){const m=Math.min(pen,cap)/d;b.x+=dx*m;b.y+=dy*m;b.z+=dz*m;b.bc=true;b.kc=true;}
   return pen;
 }
 function hitBox(b,B){
@@ -451,7 +452,7 @@ function physStep(h){
   const base=CZ0-PIVZ-S.d;
   for(let i=0;i<n;i++){const b=ACT[i];
     if(b.held){const lz=base+b.hz,nx=cpx(b.hx,lz),ny=cpy(b.hy,lz),nz=PIVZ+lz;b.vx=(nx-b.x)/h;b.vy=(ny-b.y)/h;b.vz=(nz-b.z)/h;b.x=nx;b.y=ny;b.z=nz;continue;}
-    b.vz+=G*h;b.px=b.x;b.py=b.y;b.pz=b.z;b.pvz=b.vz;b.x+=b.vx*h;b.y+=b.vy*h;b.z+=b.vz*h;b.fc=false;b.bc=false;}
+    b.vz+=G*h;b.px=b.x;b.py=b.y;b.pz=b.z;b.pvz=b.vz;b.x+=b.vx*h;b.y+=b.vy*h;b.z+=b.vz*h;b.fc=false;b.bc=false;b.kc=false;}
   for(let it=0;it<3;it++){
     for(let i=0;i<n;i++){const b=ACT[i];if(b.held)continue;
       if(Math.abs(b.x-S.x)<near&&Math.abs(b.y-S.y)<near)for(let k=0;k<KN;k++)hitK(b,K[k],4*CS);}
@@ -472,7 +473,7 @@ function physStep(h){
       if(ex||ey){b.vx+=ex*520*h;b.vy+=ey*520*h;}else if(b.vx*b.vx+b.vy*b.vy<64){b.vx=0;b.vy=0;}
       if(b.pvz<-380)b.vz=-0.24*b.pvz;}
     const f2=1-0.25*h;b.vx*=f2;b.vy*=f2;b.vz*=f2;
-    const sp2=b.vx*b.vx+b.vy*b.vy+b.vz*b.vz;if(sp2>9e6){const k=3000/Math.sqrt(sp2);b.vx*=k;b.vy*=k;b.vz*=k;}
+    const sp2=b.vx*b.vx+b.vy*b.vy+b.vz*b.vz,vlim=b.kc&&(S.state==='close'||S.state==='lift')?PINCH:3000;if(sp2>vlim*vlim){const k=vlim/Math.sqrt(sp2);b.vx*=k;b.vy*=k;b.vz*=k;}
     const sh=hyp(b.vx,b.vy);
     if((b.fc||b.bc)&&sh>10){_ax.set(-b.vy/sh,b.vx/sh,0);_dq.setFromAxisAngle(_ax,sh*h/b.r);b.q.premultiply(_dq);}
     if(!b.won&&b.x<HOLE_X&&b.y<HOLE_Y&&b.z<ZFL-62){
@@ -559,7 +560,7 @@ function popOut(b){
 // ================= 遊戲流程 =================
 function go(s){S.state=s;S.t=0;}
 function startPlay(){
-  S.credits--;S.since+=PRICE;S.strong=S.since>=GUAR;S.timer=TIME;S.cycleWon=false;S.slipped=false;S.plays++;IN.drop=false;go('play');hud();
+  S.credits--;S.since+=PRICE;S.strong=S.since>=GUAR;S.timer=TIME;S.cycleWon=false;S.slipped=false;S.second=false;S.early=false;S.plays++;IN.drop=false;go('play');hud();
   msg('移動爪子，對準後按「下爪」');if(S.strong)toast('保夾啟動：這次夾力全開！',1800);
 }
 function insertCoin(){
@@ -572,18 +573,23 @@ function pressGo(){
   btnT=0.18;sfx('btn');
   if(S.over)return;
   if(S.state==='play')IN.drop=true;
+  else if(S.state==='descend'){if(S.t>0.1){S.second=true;toClose();toast('二收！',700);}}   // 二收：下降途中再按一次，爪子停在那個高度當場收爪
   else if(S.state==='idle')toast(S.money>=PRICE?'先投 10 元':'零用錢花完了');
 }
-function beginDrop(){IN.drop=false;S.blockT=0;go('descend');sfx('drop');msg('下爪中…');}
-function toClose(){   // 落到底或被擋住：記下每顆獎品離爪心多遠，夾力用這個算
-  const lz=CZ0-PIVZ-S.d-130*CS;for(const b of balls)if(!b.gone)b.off0=hyp(b.x-cpx(0,lz),b.y-cpy(0,lz));
-  go('close');sfx('clack');
+function beginDrop(){IN.drop=false;S.blockT=0;go('descend');sfx('drop');msg('下爪中…再按一次就收爪（二收）');}
+const cupOf=b=>-172*CS+Math.sqrt(Math.max(0,(b.r+4)*(b.r+4)-1600*CS*CS));   // 獎品被收起來的爪子兜住時，球心比線圈底低多少
+function toClose(){   // 落到底、被擋住或二收：記下每顆獎品離爪心多遠，夾力用這個算
+  const lz=CZ0-PIVZ-S.d-130*CS,cz=CZ0-S.d;S.early=false;
+  for(const b of balls)if(!b.gone){b.off0=hyp(b.x-cpx(0,lz),b.y-cpy(0,lz));
+    if(S.second&&!b.won&&b.off0<45*CS&&b.z-cz<=cupOf(b)-10*CS)S.early=true;}   // 二收時爪心下方有獎品，但爪尖還沒降到包得住的高度
+  go('close');sfx('clack');msg('收爪中…');
 }
 function capture(){
   let best=null,br=30*CS;const cz=CZ0-S.d;
   for(const b of balls){if(b.gone||b.won)continue;
-    const hz=b.z-cz,lz=cz+hz-PIVZ,dx=b.x-cpx(0,lz),dy=b.y-cpy(0,lz),rr=hyp(dx,dy),cup=-172*CS+Math.sqrt(Math.max(0,(b.r+4)*(b.r+4)-1600*CS*CS));
+    const hz=b.z-cz,lz=cz+hz-PIVZ,dx=b.x-cpx(0,lz),dy=b.y-cpy(0,lz),rr=hyp(dx,dy),cup=cupOf(b);
     if(rr<br&&hz>cup-10*CS&&hz<cup+40*CS){best=b;br=rr;b.hx=dx;b.hy=dy;b.hz=hz;b.cup=cup;}}
+  if(best)S.early=false;
   S.failAt=-1;
   if(best){const b=best;b.held=true;S.held=b;S.grabQ=1-clamp((b.off0||0)/(45*CS),0,1);
     const p=S.strong?1:0.15+0.6*S.grabQ;
@@ -596,7 +602,7 @@ function onWin(b){
   const u=iconURL(b.t,b.cc);for(const id of ['bag','obag']){const im=document.createElement('img');im.src=u;im.alt=b.name;$(id).appendChild(im);}
 }
 function endCycle(){
-  if(!S.cycleWon&&!S.slipped)toast('沒夾到，再試一次');
+  if(!S.cycleWon&&!S.slipped)toast(S.early?'收太高了，沒包住':'沒夾到，再試一次');
   S.strong=false;
   balls=balls.filter(b=>!b.gone);
   if(fieldCount()<=REFILL){scatter(NBALL-fieldCount(),true);toast('補貨囉！');}
@@ -608,7 +614,7 @@ function gameOver(){if(S.over||S.state!=='idle'||S.credits>0)return;S.over=true;
 const KEEP={};                       // 每台各自的保夾累計（換機台不會把別台投的錢算進來）
 function clearField(){for(const b of balls)M.remove(b.mesh);balls=[];for(const m of POPS)M.remove(m);POPS.length=0;FX.length=0;coin.visible=false;flapT=0;}
 function spawnField(){               // 爪子回家、重新擺一批獎品
-  Object.assign(S,{x:HMX,y:YC,vx:0,vy:0,d:0,phi:OPEN,thx:0,thy:0,wx:0,wy:0,state:'idle',t:0,credits:0,timer:0,held:null,strong:false,failAt:-1,loose:0,blockT:0,cycleWon:false,slipped:false,party:0});
+  Object.assign(S,{x:HMX,y:YC,vx:0,vy:0,d:0,phi:OPEN,thx:0,thy:0,wx:0,wy:0,state:'idle',t:0,credits:0,timer:0,held:null,strong:false,failAt:-1,loose:0,blockT:0,cycleWon:false,slipped:false,party:0,second:false,early:false});
   capI=0;ordI=0;scatter(NBALL);for(let i=0;i<300;i++)physStep(HS);
 }
 function reset(){                    // 整場重來：零用錢 300、夾到的清空
@@ -650,7 +656,7 @@ function fsm(h){
   if(S.x<X0){S.x=X0;S.vx=0;}else if(S.x>X1){S.x=X1;S.vx=0;}
   if(S.y<Y0){S.y=Y0;S.vy=0;}else if(S.y>Y1){S.y=Y1;S.vy=0;}
   // 爪子像單擺一樣晃
-  const L=SL0+110*CS+S.d,w0=Math.sqrt(9810/L),land=S.state==='close'?14:0,ax=(S.vx-ovx)/h,ay=(S.vy-ovy)/h;
+  const L=SL0+110*CS+S.d,w0=Math.sqrt(9810/L),land=S.state==='close'&&(!S.second||S.d>=dropMax(S.phi)-0.5)?14:0,ax=(S.vx-ovx)/h,ay=(S.vy-ovy)/h;
   S.wx+=(-w0*w0*S.thx-(0.24*w0+land)*S.wx-ax/L)*h;S.thx+=S.wx*h;
   S.wy+=(-w0*w0*S.thy-(0.24*w0+land)*S.wy-ay/L)*h;S.thy+=S.wy*h;
   switch(S.state){
@@ -734,7 +740,7 @@ function aimUpd(now){   // 爪心正下方第一個碰到的表面（獎品頂�
   const sc=(1+0.14*Math.sin(now*0.008))*(0.5+0.5*CS);aimG.scale.set(sc,sc,1);
   aimL.position.set(px,py,z);aimL.scale.set(1,1,Math.max(1,CZ0-S.d-82*CS-z));
 }
-let stx=0,sty=0;
+let stx=0,sty=0,goLab='下爪';
 function visuals(dt,now){
   N.beam.position.y=S.y-YC;N.trolley.position.set(S.x-XC,S.y-YC,0);
   N.swing.position.set(S.x,S.y,PIVZ);N.swing.rotation.set(S.thy,-S.thx,0);N.drop.position.z=-S.d;
@@ -755,7 +761,8 @@ function visuals(dt,now){
   const play=S.state==='play',k2=1-Math.exp(-dt*18);stx+=((play?IN.x:0)-stx)*k2;sty+=((play?IN.y:0)-sty)*k2;
   N.stick.rotation.set(-sty*0.33,stx*0.33,0);
   if(btnT>0)btnT-=dt;N.btn.position.z=btnT>0?-3.5:0;
-  if(btnMat)btnMat.emissiveIntensity=play?0.9+0.7*Math.sin(now*0.009):0.25;
+  const sec2=S.state==='descend'&&S.t>0.1;
+  if(btnMat)btnMat.emissiveIntensity=play?0.9+0.7*Math.sin(now*0.009):sec2?1.1+0.7*Math.sin(now*0.02):0.25;
   if(flapT>0)flapT-=dt;flapA+=((flapT>0?1:0)-flapA)*(1-Math.exp(-dt*10));N.flap.rotation.x=-flapA*1.05;
   if(S.party>0)S.party-=dt;
   const party=S.party>0,ph=Math.floor(now*0.001*(party?16:4));
@@ -764,7 +771,7 @@ function visuals(dt,now){
   const tm=$('tm');
   if(play){const sec=Math.max(0,Math.ceil(S.timer));setDisp((sec<10?'0':'')+sec);tm.style.display='block';tm.textContent='剩 '+sec+' 秒';tm.classList.toggle('hot',sec<=5);}
   else{tm.style.display='none';setDisp(S.state==='idle'?(S.credits<10?'0':'')+S.credits:'--');}
-  $('go').classList.toggle('rdy',play);
+  $('go').classList.toggle('rdy',play||sec2);{const lab=S.state==='descend'?'收爪':'下爪';if(lab!==goLab){goLab=lab;$('go').textContent=lab;}}
   if(mot){const v=hyp(S.vx,S.vy)>10,z=S.state==='descend'||S.state==='lift';mot.g.gain.setTargetAtTime(v||z?0.03:0,AC.currentTime,0.04);mot.o.frequency.setTargetAtTime(z?112:84,AC.currentTime,0.05);}
   aimUpd(now);fxUpd(dt);camUpd(dt);
 }
@@ -779,7 +786,8 @@ function frame(now){
 }
 // 測試用：在主控台可以快轉、自動瞄準
 window.__game={S,IN,DBG,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
-  get dims(){return{SIZE,CS,PS,HMX,X0,X1,Y0,Y1,YC,ZFL,FTOP,HOLE_X,HOLE_Y,WX,WY0,WY1,CZ0,CZ1,PIVZ,SL0,NBALL,REFILL,VMAX,NEAR};},
+  dmaxAt(p){return dropMax(p);},tipX(){const lz=CZ0-PIVZ-S.d-130*CS;return [cpx(0,lz),cpy(0,lz)];},
+  get dims(){return{SIZE,OPEN,VDOWN,CS,PS,HMX,X0,X1,Y0,Y1,YC,ZFL,FTOP,HOLE_X,HOLE_Y,WX,WY0,WY1,CZ0,CZ1,PIVZ,SL0,NBALL,REFILL,VMAX,NEAR};},
   fast(sec){const n=Math.round(sec*240);for(let i=0;i<n;i++)tick(HS);},
   aim(i,ox,oy){const b=balls.filter(b=>!b.gone&&!b.won)[i];if(!b)return null;S.x=clamp(b.x+(ox||0),X0,X1);S.y=clamp(b.y+(oy||0),Y0,Y1);S.vx=S.vy=0;return [b.t,Math.round(b.x),Math.round(b.y),Math.round(b.z)];},
   info(){return{tri:renderer.info.render.triangles,calls:renderer.info.render.calls};}};
