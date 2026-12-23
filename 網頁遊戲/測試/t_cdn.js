@@ -1,0 +1,1 @@
+(async()=>{const g=window.__game;await new Promise(r=>setTimeout(r,1500));return JSON.stringify({ok:!!g,loadHidden:getComputedStyle(document.getElementById('load')).display==='none'||document.getElementById('load').hidden,balls:g.balls.length,state:g.S.state,info:g.info?g.info():null});})()

@@ -1,0 +1,23 @@
+# 圖片、模型、算圖輸出留本機（都能用建模程式重新產生）
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.pdf
+*.mp4
+*.mov
+*.blend
+*.blend1
+*.log
+.DS_Store
+__pycache__/
+# 對外說明用的兩張圖例外
+!docs/圖/*.jpg
+# 機台照片、尺寸圖都是別人的東西，只留本機參考
+參考/
+# 內部的開發筆記只留本機；對外說明是 README.md
+開發筆記.md
+# 本機打包的成品和中間檔；公開的遊戲是 docs/index.html
+網頁遊戲/成品/
+網頁遊戲/build/
