@@ -118,7 +118,7 @@ body.bsense #msg{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
         <li><span class="k">T</span> 或右上角 🧍：體感。正面站在鏡頭前，蹲一下＝投幣／下爪／收爪，身體往前後左右傾＝移動爪子（影像只在瀏覽器裡算，不上傳）</li>
         <li>紅色光點就是落點；按「側面」可以看前後有沒有對準</li>
         <li>爪子停下來還會晃，等它穩了再下爪比較準</li>
-        <li>保夾：累計投到 100 元還沒夾到，之後每次夾力全開、不再扣錢，免費夾到夾到為止</li>
+        <li>保夾：累計投到 100 元還沒夾到，之後每次夾力全開、不再扣錢，沒夾到會自動再來一次，夾到為止</li>
         <li>拖曳畫面可以轉視角，滾輪縮放</li>
         <li>右上角可以換機台（等這一次夾完才能換）</li>
       </ul>
@@ -563,7 +563,7 @@ const keeping=()=>S.since>=GUAR;      // 保夾中：累計投到保夾金額還
 let hudK=false;
 function hud(){$('money').textContent=S.money;$('won').textContent=S.won;const g=Math.min(S.since,GUAR);$('gbar').firstElementChild.style.width=(g/GUAR*100)+'%';
   const k=keeping();$('gtxt').textContent=k?'免費再夾':g+'／'+GUAR;$('guar').classList.toggle('on',k);
-  if(k!==hudK){hudK=k;$('coin').innerHTML=k?'再夾<small>免費</small>':'投幣<small>10 元</small>';}}
+  if(k!==hudK){hudK=k;$('coin').innerHTML=k?'保夾中<small>免費</small>':'投幣<small>10 元</small>';}}
 const FX=[];
 function fx(dur,upd,end){FX.push({t:0,dur,upd,end});}
 function fxUpd(dt){for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const k=Math.min(1,f.t/f.dur);f.upd(k);if(k>=1){FX.splice(i,1);if(f.end)f.end();}}}
@@ -578,15 +578,15 @@ function popOut(b){
 
 // ================= 遊戲流程 =================
 function go(s){S.state=s;S.t=0;}
-function startPlay(){
+function startPlay(quiet){   // quiet：保夾中自動接著夾，提示由 endCycle 一起講
   const free=keeping();                // 保夾中這一次不扣錢（先投進去還沒用的錢留到夾到以後）
   if(free)S.freePlays++;else{S.credits--;S.since+=PRICE;}
   S.strong=keeping();S.timer=TIME;S.cycleWon=false;S.slipped=false;S.second=false;S.early=false;S.plays++;IN.drop=false;go('play');hud();
-  msg(bw('移動爪子，對準後按「下爪」','身體傾斜移動爪子，對準後蹲一下'));if(S.strong)toast(free?'保夾中：免費再夾，夾力全開！':'保夾啟動：夾力全開，免費夾到為止！',2000);
+  msg(bw('移動爪子，對準後按「下爪」','身體傾斜移動爪子，對準後蹲一下'));if(S.strong&&!quiet)toast(free?'保夾中：免費再夾，夾力全開！':'保夾啟動：夾力全開，免費夾到為止！',2000);
 }
 function insertCoin(){
   if(S.over)return;
-  if(keeping()){                       // 保夾中不用再投幣：待機時按一下就免費再夾
+  if(keeping()){                       // 保夾中不用再投幣（沒夾到會自動接著夾；萬一停在待機，按一下也能免費開始）
     if(S.state==='idle'){sfx('btn');startPlay();}else toast('保夾中，不用再投幣');
     return;}
   if(S.money<PRICE){toast('零用錢不夠了');return;}
@@ -598,7 +598,7 @@ function pressGo(){
   if(S.over)return;
   if(S.state==='play')IN.drop=true;
   else if(S.state==='descend'){if(S.t>0.1){S.second=true;toClose();toast('二收！',700);}}   // 二收：下降途中再按一次，爪子停在那個高度當場收爪
-  else if(S.state==='idle')toast(keeping()?bw('保夾中：按 C 或「再夾」免費再夾','保夾中：蹲一下，免費再夾'):S.money>=PRICE?'先投 10 元':'零用錢花完了');
+  else if(S.state==='idle')toast(keeping()?bw('保夾中：按 C 免費再夾','保夾中：蹲一下，免費再夾'):S.money>=PRICE?'先投 10 元':'零用錢花完了');
 }
 function beginDrop(){IN.drop=false;S.blockT=0;go('descend');sfx('drop');msg(bw('下爪中…再按一次就收爪（二收）','下爪中…再蹲一下就收爪（二收）'));}
 const cupOf=b=>-172*CS+Math.sqrt(Math.max(0,(b.r+4)*(b.r+4)-1600*CS*CS));   // 獎品被收起來的爪子兜住時，球心比線圈底低多少
@@ -628,16 +628,17 @@ function onWin(b){
   const u=iconURL(b.t,b.cc);for(const id of ['bag','obag']){const im=document.createElement('img');im.src=u;im.alt=b.name;$(id).appendChild(im);}
 }
 function endCycle(){
-  if(!S.cycleWon&&!S.slipped)toast(S.early?'收太高了，沒包住':S.fence?'爪子碰到洞口擋板，降不到底。換一顆夾':'沒夾到，再試一次',S.fence?2400:undefined);
+  const k=keeping();                    // 保夾中：沒夾到不用按，自動免費再來一次
+  if(!S.cycleWon&&!S.slipped){const why=S.early?'收太高了，沒包住':S.fence?'爪子碰到洞口擋板，降不到底。換一顆夾':'沒夾到';
+    toast(k?why+'。保夾中，免費再夾':why==='沒夾到'?'沒夾到，再試一次':why,k||S.fence?2600:undefined);}
+  else if(k)toast('保夾中，免費再夾',2000);
   S.strong=false;
   balls=balls.filter(b=>!b.gone);
-  if(fieldCount()<=REFILL){scatter(NBALL-fieldCount(),true);toast('補貨囉！');}
+  if(fieldCount()<=REFILL){scatter(NBALL-fieldCount(),true);if(!k)toast('補貨囉！');}
   hud();
-  const k=keeping();
-  if(!k&&S.credits>0)startPlay();
+  if(k||S.credits>0)startPlay(k);
   else{go('idle');
-    if(k)msg(bw('保夾中：不用投幣，按 C 或「再夾」免費夾到為止','保夾中：蹲一下，免費再夾'));
-    else if(S.money<PRICE)setTimeout(gameOver,900);else msg(bw('投 10 元再玩一次（按 C 或「投幣」）','蹲一下，投 10 元再玩一次'));}
+    if(S.money<PRICE)setTimeout(gameOver,900);else msg(bw('投 10 元再玩一次（按 C 或「投幣」）','蹲一下，投 10 元再玩一次'));}
 }
 function gameOver(){if(S.over||S.state!=='idle'||S.credits>0||keeping())return;S.over=true;$('oplays').textContent=S.plays;$('owon').textContent=S.won;$('over').hidden=false;msg('');}
 const KEEP={};                       // 每台各自的保夾累計（換機台不會把別台投的錢算進來）

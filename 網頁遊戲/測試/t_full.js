@@ -4,12 +4,12 @@
   const hp = new URLSearchParams(location.hash.slice(1)), size = hp.get('size'), pSecond = +(hp.get('second') || 0), pBad = +(hp.get('bad') || 0);   // #second=0.5：每次有 50% 機率在下降途中隨機高度二收；#bad=0.9：每次有 90% 機率故意瞄歪（用來逼出保夾）
   if (size) g.resetOn(size); else g.reset();
   const d = g.dims, won0 = S.won, n0all = g.balls.length;
-  let plays = 0, restock = 0, stuck = 0, strongUsed = 0, wonSeq = '', maxSec = 0, slips = 0, minClear = 1e9, held = 0, sec = 0, secHeld = 0, secWon = 0, early = 0, free = 0, freeCharged = 0, freeMax = 0, freeRun = 0;
+  let plays = 0, restock = 0, stuck = 0, strongUsed = 0, wonSeq = '', maxSec = 0, slips = 0, minClear = 1e9, held = 0, sec = 0, secHeld = 0, secWon = 0, early = 0, free = 0, freeCharged = 0, freeMax = 0, freeRun = 0, fpPrev = S.freePlays;
   const alive = () => g.balls.filter(b => !b.gone && !b.won);
   while (S.money >= 10 || S.credits > 0 || S.state !== 'idle' || S.since >= 100) {
-    const wasFree = S.state === 'idle' && S.since >= 100, m0 = S.money;   // 保夾中：這一次應該不扣錢
     if (S.state === 'idle') g.insertCoin();
-    if (wasFree) { free++; freeRun++; freeMax = Math.max(freeMax, freeRun); if (S.money !== m0) freeCharged++; } else freeRun = 0;
+    const wasFree = S.freePlays > fpPrev; fpPrev = S.freePlays;   // 保夾中自動接著夾的那幾次（遊戲自己記的免費次數）
+    if (wasFree) { free++; freeRun++; freeMax = Math.max(freeMax, freeRun); } else freeRun = 0;
     if (S.state !== 'play') { stuck++; break; }
     const live = alive(), reach = live.map((b, i) => [b, i]).filter(([b]) => b.x > d.X0 - 11 && b.x < d.X1 + 11 && b.y > d.Y0 - 7 && b.y < d.Y1 + 10);
     const pick = reach.length ? reach[Math.floor(Math.random() * reach.length)][1] : 0, a = Math.random() * 6.283, off = Math.random() < pBad ? 150 * d.CS : Math.random() * 24 * d.CS;
@@ -31,6 +31,7 @@
     if (alive().length > n0) restock++;
     if (plays > 300) break;
   }
+  freeCharged = (300 - S.money) / 10 - (plays - free);   // 花掉的錢應該剛好等於「不是免費的次數 × 10 元」
   await new Promise(r => setTimeout(r, 1400));
   const left = g.balls.filter(b => !b.gone);
   const oob = left.filter(b => !isFinite(b.x) || Math.abs(b.x) > d.WX + 5 || b.y < 0 || b.y > d.WY1 + 5 || b.z < d.ZFL - 400 || b.z > d.ZFL + 800).length;
