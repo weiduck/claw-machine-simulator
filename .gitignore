@@ -21,3 +21,6 @@ __pycache__/
 # 本機打包的成品和中間檔；公開的遊戲是 docs/index.html
 網頁遊戲/成品/
 網頁遊戲/build/
+
+# 體感測試用的手部照片（別人的圖）
+docs/hands/
