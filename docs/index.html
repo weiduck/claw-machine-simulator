@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
 .seg button{background:rgba(24,14,48,.66);padding:8px 11px;font-size:13px;font-weight:700}
 .seg button.on{background:#FFB21E;color:#2a1500}
 .ib{width:36px;height:36px;border-radius:11px;background:rgba(24,14,48,.66);font-size:16px;font-weight:800}
-#sizes{position:absolute;right:10px;top:54px}
+#row2{position:absolute;right:10px;top:54px;display:flex;gap:6px;align-items:center}
 .szs{display:flex;gap:8px;margin:6px 0 2px}
 .card .szs button{flex:1;width:auto;min-width:0;padding:9px 4px 8px;border-radius:13px;background:#f1ecff;color:#2a2140;font-size:15px;font-weight:800;line-height:1.35;box-shadow:0 3px 0 #cfc5ee}
 .card .szs button small{display:block;font-size:11px;font-weight:600;color:#7d739c;white-space:nowrap}
@@ -68,6 +68,21 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;pointer-events:auto}
 #bdy{width:auto;padding:0 10px;font-size:13px;white-space:nowrap}
 #bdy i{font-style:normal}
 #bdy.on{background:#FFB21E;color:#2a1500}
+#dmo{width:auto;padding:0 10px;font-size:13px;white-space:nowrap}
+#dmo i{font-style:normal}
+#dmo.on,#dmo2.on{background:#FFB21E;color:#2a1500}
+#dmo2{display:none}
+#dbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;display:none;align-items:center;gap:10px;padding:7px 8px 7px 14px;font-size:14px;font-weight:700;white-space:nowrap;max-width:calc(100vw - 320px);pointer-events:auto}
+#dbar b{color:#FFD84A;flex:none}
+#dcap{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#dstop{flex:none;padding:6px 12px;border-radius:10px;background:#FFB21E;color:#2a1500;font-size:13px;font-weight:800}
+body.demo #dbar{display:flex}
+body.demo #msg{display:none!important}
+body.demo.bsense #dbar{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
+#coin.dn{transform:translateY(2px);box-shadow:0 1px 0 #b98a00}
+.card .go2{display:flex;gap:8px}
+.card .go2 button{width:auto;flex:2;white-space:nowrap}
+.card .go2 button.sub{flex:1.1;padding:12px 6px;background:#f1ecff;color:#2a2140;font-size:15px;box-shadow:0 4px 0 #cfc5ee}
 #cam{position:absolute;left:14px;bottom:14px;width:min(30vw,320px);padding:7px 7px 6px}
 #cam[hidden]{display:none}
 #camv{position:relative;width:100%;aspect-ratio:4/3;border-radius:9px;overflow:hidden;background:#0c0618}
@@ -83,7 +98,8 @@ body.bsense #msg{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
 #top{gap:4px}.seg button{padding:8px 7px;font-size:12px}.ib{width:32px}
 .szs{gap:6px}.card .szs button small{font-size:10px}.card .szs button i{display:none}
 #tm{top:104px}#msg{bottom:150px;max-width:90vw}#go{width:84px;height:84px}#joy{width:116px;height:116px}
-#bdy{padding:0 7px;font-size:15px}#bdy i{display:none}#cam{width:150px;left:10px;bottom:10px;padding:5px 5px 4px}#camt{font-size:12px}body.bsense #msg{max-width:90vw}}
+#bdy{padding:0 7px;font-size:15px}#bdy i{display:none}#cam{width:150px;left:10px;bottom:10px;padding:5px 5px 4px}#camt{font-size:12px}body.bsense #msg{max-width:90vw}
+#dmo{display:none}#dmo2{display:block}#dbar{bottom:150px;max-width:94vw;font-size:13px;gap:7px;padding:6px 7px 6px 11px}#dcap{white-space:normal}body.demo.bsense #dbar{max-width:94vw}}
 </style>
 </head>
 <body>
@@ -97,11 +113,12 @@ body.bsense #msg{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
   <div id="tm" class="pn"></div>
   <div id="top">
     <div class="seg" id="views"><button data-v="0" class="on">玩家</button><button data-v="1">全機</button><button data-v="2">側面</button></div>
-    <button class="ib" id="bdy" title="體感：用鏡頭看身體來玩（T）">🧍<i> 體感</i></button><button class="ib" id="snd" title="聲音">🔊</button><button class="ib" id="hlp" title="說明">？</button>
+    <button class="ib" id="dmo" title="自動演示：機台自己玩給你看（P）">▶<i> 演示</i></button><button class="ib" id="bdy" title="體感：用鏡頭看身體來玩（T）">🧍<i> 體感</i></button><button class="ib" id="snd" title="聲音">🔊</button><button class="ib" id="hlp" title="說明">？</button>
   </div>
-  <div class="seg" id="sizes"></div>
+  <div id="row2"><button class="ib" id="dmo2" title="自動演示：機台自己玩給你看">▶</button><div class="seg" id="sizes"></div></div>
   <div id="toast"></div>
   <div id="msg" class="pn">投 10 元開始</div>
+  <div id="dbar" class="pn"><b>▶ 自動演示</b><span id="dcap"></span><button id="dstop">換我玩</button></div>
   <div id="joy"><div id="knob"></div></div>
   <div id="cam" class="pn" hidden><div id="camv"><video id="bvid" muted playsinline></video><canvas id="bcv" width="320" height="240"></canvas></div><div id="camt"></div></div>
   <div id="btns"><button id="coin">投幣<small>10 元</small></button><button id="go">下爪</button></div>
@@ -121,8 +138,9 @@ body.bsense #msg{max-width:calc(100vw - 2*min(30vw,320px) - 60px)}
         <li>保夾：累計投到 100 元還沒夾到，之後每次夾力全開、不再扣錢，沒夾到會自動再來一次，夾到為止</li>
         <li>拖曳畫面可以轉視角，滾輪縮放</li>
         <li>右上角可以換機台（等這一次夾完才能換）</li>
+        <li><span class="k">P</span> 或 ▶ 鈕：自動演示，機台自己玩給你看；按任何操作鍵或按鈕就換你玩（不花你的零用錢）</li>
       </ul>
-      <button id="start">開始玩</button>
+      <div class="go2"><button id="start">開始玩</button><button id="dgo" class="sub">▶ 看演示</button></div>
       <p class="fan">仿飛絡力「選物販賣機二代」做的非官方作品，和原廠無關</p>
     </div>
   </div>
@@ -414,6 +432,7 @@ const OPEN=0.42,LOOSE=0.24,VDOWN=210,VUP=190,GUAR=100,PRICE=10,TIME=30,PINCH=120
 const S={x:HMX,y:YC,vx:0,vy:0,d:0,phi:OPEN,thx:0,thy:0,wx:0,wy:0,state:'idle',t:0,sim:0,money:300,credits:0,won:0,since:0,freePlays:0,timer:0,
   held:null,strong:false,failAt:-1,loose:0,blockT:0,cycleWon:false,slipped:false,plays:0,over:false,party:0,grabQ:0,second:false,early:false,fence:false};
 const IN={x:0,y:0,jx:0,jy:0,drop:false};
+const DM={on:false,saved:null,ph:0,t:0,n:0,play:-1,tgt:null,ex:0,ey:0,sec:false,secN:0,rounds:0,camU:false,cap:'',pr:0,kx:0,ky:0};   // 自動演示（程式在下面「自動演示」那一段）
 let balls=[];
 const K=[];for(let i=0;i<24;i++)K.push({ax:0,ay:0,az:0,bx:0,by:0,bz:0,r:0});
 const prR=new Float32Array(PR.length),prZ=new Float32Array(PR.length);
@@ -640,7 +659,7 @@ function endCycle(){
   else{go('idle');
     if(S.money<PRICE)setTimeout(gameOver,900);else msg(bw('投 10 元再玩一次（按 C 或「投幣」）','蹲一下，投 10 元再玩一次'));}
 }
-function gameOver(){if(S.over||S.state!=='idle'||S.credits>0||keeping())return;S.over=true;$('oplays').textContent=S.plays;$('owon').textContent=S.won;$('over').hidden=false;msg('');}
+function gameOver(){if(DM.on||S.over||S.state!=='idle'||S.credits>0||keeping()||S.money>=PRICE)return;S.over=true;$('oplays').textContent=S.plays;$('owon').textContent=S.won;$('over').hidden=false;msg('');}
 const KEEP={};                       // 每台各自的保夾累計（換機台不會把別台投的錢算進來）
 function clearField(){for(const b of balls)M.remove(b.mesh);balls=[];for(const m of POPS)M.remove(m);POPS.length=0;FX.length=0;coin.visible=false;flapT=0;}
 function spawnField(){               // 爪子回家、重新擺一批獎品
@@ -658,6 +677,7 @@ function swapMachine(key){clearField();applySize(key);buildMachine();setView(cur
 function setSize(key){               // 換機台：零用錢、夾到的獎品照舊，檯面上的獎品重擺
   if(!D.sizes[key])return false;
   if(key===SIZE){sizeUI();return true;}
+  if(DM.on){demoSize(key);return true;}   // 演示中換機台：演示在新機台從頭開始
   if(S.over)return false;
   if(S.state!=='idle'||S.credits>0){toast('等這一次夾完再換機台');return false;}
   if(keeping()){toast('保夾中，夾到再換機台');return false;}
@@ -703,15 +723,20 @@ function fsm(h){
     const tp=S.loose>0.2?LOOSE:0;S.phi+=clamp(tp-S.phi,-2.4*h,2.4*h);
   }
 }
-function tick(h){fsm(h);physStep(h);S.sim+=h;}
+function tick(h){if(DM.on)demoStep(h);fsm(h);physStep(h);S.sim+=h;}
 
 // ================= 輸入 =================
 const keys={};
 addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
   if(e.repeat)return;keys[e.code]=1;audioInit();
-  if(!$('help').hidden){if(e.code==='Space'||e.code==='Enter')startGame();return;}
-  if(e.code==='Space'||e.code==='Enter')pressGo();else if(e.code==='KeyC')insertCoin();
+  if(DM.on){   // 演示中：操作鍵＝換我玩（這一下不算操作）；視角、靜音、體感照常
+    if(e.code==='Digit1'||e.code==='Digit2'||e.code==='Digit3'){DM.camU=true;setView(+e.code.slice(5)-1);}
+    else if(e.code==='KeyM')mute();else if(e.code==='KeyT')bodyToggle();
+    else if(DM_STOP.includes(e.code)){keys[e.code]=0;demoStop();}
+    return;}
+  if(!$('help').hidden){if(e.code==='Space'||e.code==='Enter')startGame();else if(e.code==='KeyP'){startGame();demoStart();}return;}
+  if(e.code==='Space'||e.code==='Enter')pressGo();else if(e.code==='KeyC')insertCoin();else if(e.code==='KeyP')demoStart();
   else if(e.code==='Digit1')setView(0);else if(e.code==='Digit2')setView(1);else if(e.code==='Digit3')setView(2);else if(e.code==='KeyM')mute();else if(e.code==='KeyT')bodyToggle();
 });
 addEventListener('keyup',e=>{keys[e.code]=0;});
@@ -720,14 +745,17 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=0;});
  const mv=e=>{const r=j.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/(R*0.62),y=-(e.clientY-r.top-R)/(R*0.62);const l=hyp(x,y);if(l>1){x/=l;y/=l;}
    IN.jx=Math.abs(x)<0.16?0:x;IN.jy=Math.abs(y)<0.16?0:y;kn.style.transform='translate('+(x*R*0.5)+'px,'+(-y*R*0.5)+'px)';};
  const up=()=>{id=-1;IN.jx=IN.jy=0;kn.style.transform='';};
- j.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();id=e.pointerId;j.setPointerCapture(id);mv(e);});
+ j.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();if(DM.on){demoStop();return;}id=e.pointerId;j.setPointerCapture(id);mv(e);});
  j.addEventListener('pointermove',e=>{if(e.pointerId===id)mv(e);});
  j.addEventListener('pointerup',up);j.addEventListener('pointercancel',up);}
-$('go').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();pressGo();});
-$('coin').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();insertCoin();});
+$('go').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();if(DM.on)demoStop();else pressGo();});
+$('coin').addEventListener('pointerdown',e=>{e.preventDefault();audioInit();if(DM.on)demoStop();else insertCoin();});
 function mute(){muted=!muted;$('snd').textContent=muted?'🔇':'🔊';if(MG)MG.gain.value=muted?0:0.6;}
 $('snd').addEventListener('click',()=>{audioInit();mute();});
-$('hlp').addEventListener('click',()=>{$('help').hidden=false;});
+$('hlp').addEventListener('click',()=>{demoStop();$('help').hidden=false;});
+for(const id of ['dmo','dmo2'])$(id).addEventListener('click',()=>{audioInit();if(DM.on)demoStop();else demoStart();canvas.focus();});
+$('dstop').addEventListener('click',()=>{audioInit();demoStop();canvas.focus();});
+$('dgo').addEventListener('click',()=>{startGame();demoStart();});
 $('bdy').addEventListener('click',()=>{audioInit();bodyToggle();canvas.focus();});
 function startGame(){$('help').hidden=true;audioInit();canvas.focus();}
 $('start').addEventListener('click',startGame);
@@ -788,6 +816,7 @@ async function bodyStart(){
 function bodyToggle(){if(BD.busy){BD.gen++;BD.busy=false;bodyStop();toast('體感：關',1200);}else if(BD.on){bodyStop();toast('體感：關',1200);}else bodyStart();}
 function bodyPress(){   // 蹲一下＝按一下當下該按的那顆
   BD.presses++;
+  if(DM.on){demoStop();return;}   // 演示中蹲一下＝換我玩
   if(!$('help').hidden||S.over)return;
   if(S.state==='idle')insertCoin();else if(S.state==='play'||S.state==='descend')pressGo();
 }
@@ -839,7 +868,7 @@ function bodyUpd(now){   // 每一格畫面：讀鏡頭的新畫面，算出要�
     bodyFeed(r&&r.landmarks&&r.landmarks[0]||null,v.videoWidth/v.videoHeight||4/3,now);}
   else if(BD.ok&&now-BD.seenT>B_LOST)bodyLose();
   if(BD.ok&&BD.cal&&S.state==='play'){BD.ix=BD.jx;BD.iy=BD.jy;}
-  bodyMsg(!BD.ok?'正面站，要看得到肩膀':!BD.cal?'站直別動…':!$('help').hidden?'先按「開始玩」':S.over?'零用錢花完了':S.state==='idle'?(keeping()?'蹲一下＝免費再夾':'蹲一下＝投幣')
+  bodyMsg(!BD.ok?'正面站，要看得到肩膀':!BD.cal?'站直別動…':DM.on?'演示中・蹲一下＝換你玩':!$('help').hidden?'先按「開始玩」':S.over?'零用錢花完了':S.state==='idle'?(keeping()?'蹲一下＝免費再夾':'蹲一下＝投幣')
     :S.state==='play'?(BD.sq?'站起來才能移動':'傾斜＝移動・蹲＝下爪'):S.state==='descend'?'再蹲＝收爪（二收）':'等爪子回來…');
 }
 function bodyDraw(now){   // 小畫面上疊：虛線（肩膀蹲到這條線下面就算按）、肩膀和上半身的骨架、肩膀中間的點（綠＝站著，紅＝蹲下）、右下角的搖桿
@@ -860,19 +889,96 @@ function bodyDraw(now){   // 小畫面上疊：虛線（肩膀蹲到這條線下
 let curView=0;                       // CAMV（三個鏡頭的位置）在 applySize() 依機台大小算
 const C={t:CAMV[0].t.clone(),dist:CAMV[0].dist,yaw:CAMV[0].yaw,pitch:CAMV[0].pitch},CG={t:CAMV[0].t.clone(),dist:CAMV[0].dist,yaw:CAMV[0].yaw,pitch:CAMV[0].pitch};
 function setView(i){curView=i;const v=CAMV[i];CG.t.copy(v.t);CG.dist=v.dist;CG.yaw=v.yaw;CG.pitch=v.pitch;document.querySelectorAll('#views button').forEach((b,j)=>b.classList.toggle('on',j===i));}
-document.querySelectorAll('#views button').forEach((b,i)=>b.addEventListener('click',()=>setView(i)));
+document.querySelectorAll('#views button').forEach((b,i)=>b.addEventListener('click',()=>{if(DM.on)DM.camU=true;setView(i);}));
 function camUpd(dt){
   const k=1-Math.exp(-dt*7);C.t.lerp(CG.t,k);C.dist+=(CG.dist-C.dist)*k;C.yaw+=(CG.yaw-C.yaw)*k;C.pitch+=(CG.pitch-C.pitch)*k;
   const cp=Math.cos(C.pitch);cam.position.set(C.t.x+C.dist*cp*Math.sin(C.yaw),C.t.y+C.dist*Math.sin(C.pitch),C.t.z+C.dist*cp*Math.cos(C.yaw));cam.lookAt(C.t);
 }
 {let id=-1,lx=0,ly=0;
  canvas.addEventListener('pointerdown',e=>{audioInit();id=e.pointerId;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(id);canvas.style.cursor='grabbing';});
- canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;CG.yaw-=(e.clientX-lx)*0.006;CG.pitch=clamp(CG.pitch+(e.clientY-ly)*0.005,-0.05,1.35);lx=e.clientX;ly=e.clientY;});
+ canvas.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(DM.on)DM.camU=true;CG.yaw-=(e.clientX-lx)*0.006;CG.pitch=clamp(CG.pitch+(e.clientY-ly)*0.005,-0.05,1.35);lx=e.clientX;ly=e.clientY;});
  const up=()=>{id=-1;canvas.style.cursor='grab';};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
- canvas.addEventListener('wheel',e=>{e.preventDefault();CG.dist=clamp(CG.dist*Math.exp(e.deltaY*0.0012),0.7,6.5);},{passive:false});}
+ canvas.addEventListener('wheel',e=>{e.preventDefault();if(DM.on)DM.camU=true;CG.dist=clamp(CG.dist*Math.exp(e.deltaY*0.0012),0.7,6.5);},{passive:false});}
 function resize(){const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight),a=w/h;renderer.setSize(w,h,false);cam.aspect=a;
   cam.fov=a>=0.95?38:clamp(2*Math.atan(Math.tan(19*PI/180)*0.95/a)*180/PI,38,82);cam.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
+
+// ================= 自動演示 =================
+// 按右上的 ▶ 演示鈕、P 或說明卡的「▶ 看演示」，機台自己玩給你看（網址加 ?demo=1 一開就演示）。
+// 演示用自己的 300 元照一樣的規則玩，花完就從頭再來；不動玩家的零用錢、夾到的獎品和保夾累計，結束時還原，檯面重擺一批。
+// 每一次：投幣 → 左右對準 → 切到側面前後對準 → 等爪子不晃 → 下爪；每三次示範一次二收。
+// 瞄準故意帶一點偏差（DM_ERR，單位 mm），所以有時夾到、有時沒夾到。
+// 只有待機、沒有投進去還沒用的錢、不在保夾中才能開（和換機台同一個條件）。按任何操作鍵、按鈕、搖桿或蹲一下就結束，那一下不算操作。
+// 使用者自己轉過視角或按過視角鈕，這一場演示就不再自動切鏡頭。這些規則和數字都是自己定的。
+const DM_ERR=20,DM_STOP=['KeyP','Escape','Space','Enter','KeyC','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD'];
+function demoCap(t){if(DM.cap!==t){DM.cap=t;$('dcap').textContent=t;}}
+function demoLit(){for(const id of ['dmo','dmo2'])$(id).classList.toggle('on',DM.on);}   // 演示鈕有兩顆：電腦版在第一排，手機版在尺寸鈕左邊
+function demoView(i){if(!DM.camU&&curView!==i)setView(i);}
+function demoBtn(id){$('go').classList.toggle('dn',id==='go');$('coin').classList.toggle('dn',id==='coin');DM.pr=id?0.22:0;}
+function demoFresh(){reset();DM.play=-1;DM.tgt=null;DM.ph=0;DM.t=0;DM.sec=false;}
+function demoStart(){
+  if(DM.on)return true;
+  if(S.state!=='idle'||S.credits>0){toast('等這一次夾完再看演示');return false;}
+  if(keeping()){toast('保夾中，夾到再看演示');return false;}
+  DM.saved={money:S.money,won:S.won,since:S.since,plays:S.plays,freePlays:S.freePlays,over:S.over,keep:Object.assign({},KEEP),size:SIZE,bag:$('bag').innerHTML,obag:$('obag').innerHTML,view:curView};
+  DM.on=true;DM.camU=false;DM.n=0;DM.secN=0;DM.rounds=0;DM.cap='';
+  $('help').hidden=true;document.body.classList.add('demo');demoLit();
+  demoFresh();demoCap('機台自己玩給你看');toast('自動演示',1300);
+  return true;
+}
+function demoStop(){   // 換我玩：把玩家原本的零用錢、獎品、保夾累計放回來，檯面重擺
+  if(!DM.on)return false;
+  const v=DM.saved;DM.on=false;DM.saved=null;DM.tgt=null;IN.x=IN.y=0;IN.drop=false;
+  document.body.classList.remove('demo');demoLit();demoBtn(null);DM.kx=DM.ky=0;$('knob').style.transform='';
+  clearField();for(const k in KEEP)delete KEEP[k];Object.assign(KEEP,v.keep);KEEP[v.size]=v.since;
+  Object.assign(S,{money:v.money,won:v.won,plays:v.plays,freePlays:v.freePlays,over:v.over,since:KEEP[SIZE]||0});
+  $('bag').innerHTML=v.bag;$('obag').innerHTML=v.obag;
+  spawnField();hud();if(!DM.camU)setView(v.view);
+  $('over').hidden=!S.over;
+  msg(S.over||S.money<PRICE?'':bw('投 10 元開始（按 C 或「投幣」）','蹲一下，投 10 元開始'));
+  if(!S.over&&S.money<PRICE)setTimeout(gameOver,900);
+  toast('換你玩！',1300);
+  return true;
+}
+function demoSize(k){if(!D.sizes[k]||k===SIZE)return;swapMachine(k);demoFresh();toast('演示換到'+GM.name+'（'+GM.code+'）',1700);}
+function demoPick(loose){   // 挑一顆來夾：爪子走得到、已經停下來、沒被別顆壓著、不貼洞口擋板；裡面挑旁邊最空的（加一點隨機）。loose：都不合格時放寬成只看走不走得到
+  const sx=S.x,sy=S.y,PH=[OPEN,OPEN*0.66,OPEN*0.33,0],full=PH.map(p=>CZ0+prongCalc(p)-PRR-1.5-ZFL);let best=null,bs=-1e9;   // full：爪子張開到收起來，各能降到多低（碰到絨布）
+  for(const b of balls){if(b.gone||b.won||b.held)continue;
+    if(b.x<X0-8||b.x>X1+8||b.y<Y0-5||b.y>Y1+8)continue;
+    let gap=1e9,cov=false;
+    for(const o of balls){if(o===b||o.gone||o.won)continue;const d=hyp(o.x-b.x,o.y-b.y);gap=Math.min(gap,d-o.r-b.r);if(o.z>b.z+0.4*b.r&&d<o.r+0.5*b.r)cov=true;}
+    if(!loose){if(cov||hyp(b.vx,b.vy)+Math.abs(b.vz)>40)continue;
+      S.x=clamp(b.x+DM.ex,X0,X1);S.y=clamp(b.y+DM.ey,Y0,Y1);if(PH.some((p,i)=>dropMax(p)<full[i]-1))continue;}   // 在那個位置下爪會先碰到洞口擋板
+    const sc=Math.min(gap,60*PS)+rnd(0,40*PS);if(sc>bs){bs=sc;best=b;}}
+  S.x=sx;S.y=sy;return best;
+}
+function demoStep(h){   // 每一步物理前跑一次：看現在的狀態，決定搖桿往哪推、什麼時候按
+  DM.t+=h;IN.x=IN.y=0;
+  if(DM.pr>0&&(DM.pr-=h)<=0)demoBtn(null);
+  const st=S.state;
+  if(st==='idle'){
+    if(S.money<PRICE&&S.credits<=0&&!keeping()){   // 演示的零用錢花完：停一下，整場從頭再來
+      if(DM.ph!==9){DM.ph=9;DM.t=0;demoView(0);demoCap('零用錢花完了，演示從頭再來');}
+      else if(DM.t>2.5){DM.rounds++;demoFresh();}
+      return;}
+    if(DM.ph!==1){DM.ph=1;DM.t=0;demoView(0);demoCap('① 投 10 元');}
+    else if(DM.t>1.1){demoBtn('coin');insertCoin();}
+    return;}
+  if(st==='play'){
+    if(DM.play!==S.plays){DM.play=S.plays;DM.n++;const a=rnd(0,2*PI),e=rnd(0,DM_ERR*CS);DM.ex=Math.cos(a)*e;DM.ey=Math.sin(a)*e;
+      DM.tgt=demoPick(false)||demoPick(true);DM.sec=DM.n%3===0&&!S.strong;DM.ph=2;DM.t=0;demoView(0);demoCap(S.strong?'保夾中：夾力全開，免費再夾':'② 推搖桿，左右對準獎品');}
+    const b=DM.tgt&&!DM.tgt.gone?DM.tgt:null,dx=b?clamp(b.x+DM.ex,X0,X1)-S.x:0,dy=b?clamp(b.y+DM.ey,Y0,Y1)-S.y:0;
+    if(S.timer<5&&DM.ph<5)DM.ph=5;   // 快沒時間了就直接下爪
+    if(DM.ph===2){if(DM.t>0.6){IN.x=clamp(dx/45,-1,1);if(Math.abs(dx)<2.5&&Math.abs(S.vx)<20){DM.ph=3;DM.t=0;demoView(2);demoCap('③ 切到側面看，前後對準');}}}
+    else if(DM.ph===3){if(DM.t>0.7){IN.y=clamp(dy/45,-1,1);if(Math.abs(dy)<2.5&&Math.abs(S.vy)<20){DM.ph=4;DM.t=0;demoView(0);demoCap('④ 等爪子不晃');}}}
+    else if(DM.ph===4){if(DM.t>0.8&&(DM.t>2.6||Math.abs(S.thx)+Math.abs(S.thy)<0.014&&Math.abs(S.wx)+Math.abs(S.wy)<0.07))DM.ph=5;}
+    if(DM.ph===5){DM.ph=6;DM.t=0;demoBtn('go');pressGo();demoCap(DM.sec?'⑤ 下爪。快到底再按一次＝二收':'⑤ 按「下爪」');}
+    return;}
+  if(st==='descend'){   // 二收：降到剛好包得住獎品的高度就再按一次（太早按會收太高）
+    if(DM.sec&&S.t>0.1){const b=DM.tgt;if(b&&!b.gone&&S.d>=CZ0-b.z+cupOf(b)-5*CS){DM.sec=false;DM.secN++;demoBtn('go');pressGo();demoCap('二收：下降途中再按一次，當場收爪');}}
+    return;}
+  if(DM.ph!==7){DM.ph=7;if(!S.second)demoCap('⑥ 收爪，夾回洞口');}
+}
 
 // ================= 每一格畫面 =================
 const _a=new V3(),_b=new V3(),_d=new V3(),_u1=new V3(),_u2=new V3();
@@ -908,6 +1014,7 @@ function visuals(dt,now){
   // 搖桿、按鈕、蓋板、燈
   const play=S.state==='play',k2=1-Math.exp(-dt*18);stx+=((play?IN.x:0)-stx)*k2;sty+=((play?IN.y:0)-sty)*k2;
   N.stick.rotation.set(-sty*0.33,stx*0.33,0);
+  if(DM.on){const kx=Math.round(IN.x*30),ky=Math.round(-IN.y*30);if(kx!==DM.kx||ky!==DM.ky){DM.kx=kx;DM.ky=ky;$('knob').style.transform='translate('+kx+'px,'+ky+'px)';}}   // 演示中，畫面上的搖桿跟著動
   if(btnT>0)btnT-=dt;N.btn.position.z=btnT>0?-3.5:0;
   const sec2=S.state==='descend'&&S.t>0.1;
   if(btnMat)btnMat.emissiveIntensity=play?0.9+0.7*Math.sin(now*0.009):sec2?1.1+0.7*Math.sin(now*0.02):0.25;
@@ -928,18 +1035,20 @@ let last=performance.now(),acc=0;const DBG={paused:false};
 function frame(now){
   const dt=Math.min(0.05,Math.max(0,(now-last)/1000));last=now;
   bodyUpd(now);
-  IN.x=clamp((keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+IN.jx+BD.ix,-1,1);
-  IN.y=clamp((keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)+IN.jy+BD.iy,-1,1);
+  if(!DM.on){   // 演示中搖桿由 demoStep() 推
+    IN.x=clamp((keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+IN.jx+BD.ix,-1,1);
+    IN.y=clamp((keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0)+IN.jy+BD.iy,-1,1);}
   if(!DBG.paused){acc+=dt;let n=0;while(acc>=HS&&n<14){tick(HS);acc-=HS;n++;}if(n>=14)acc=0;}
   visuals(dt,now);if(BD.on||BD.busy)bodyDraw(now);renderer.render(scene,cam);requestAnimationFrame(frame);
 }
 // 測試用：在主控台可以快轉、自動瞄準
-window.__game={S,IN,DBG,BD,bodyFeed,bodyStart,bodyStop,bodyToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
+window.__game={S,IN,DBG,BD,DM,demoStart,demoStop,bodyFeed,bodyStart,bodyStop,bodyToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
   dmaxAt(p){return dropMax(p);},tipX(){const lz=CZ0-PIVZ-S.d-130*CS;return [cpx(0,lz),cpy(0,lz)];},
   get dims(){return{SIZE,OPEN,VDOWN,CS,PS,HMX,X0,X1,Y0,Y1,YC,ZFL,FTOP,HOLE_X,HOLE_Y,WX,WY0,WY1,CZ0,CZ1,PIVZ,SL0,NBALL,REFILL,VMAX,NEAR};},
   fast(sec){const n=Math.round(sec*240);for(let i=0;i<n;i++)tick(HS);},
   aim(i,ox,oy){const b=balls.filter(b=>!b.gone&&!b.won)[i];if(!b)return null;S.x=clamp(b.x+(ox||0),X0,X1);S.y=clamp(b.y+(oy||0),Y0,Y1);S.vx=S.vy=0;return [b.t,Math.round(b.x),Math.round(b.y),Math.round(b.z)];},
   info(){return{tri:renderer.info.render.triangles,calls:renderer.info.render.calls};}};
+if(QS.get('demo')==='1')demoStart();   // 網址加 ?demo=1：一開就自動演示
 $('load').style.display='none';
 requestAnimationFrame(frame);
 })().catch(e=>{console.error(e);const l=document.getElementById('load');l.style.display='flex';l.innerHTML='載入失敗：'+String(e&&e.message||e).replace(/</g,'&lt;')+'<br><small>（需要連得到 three.js 的 CDN）</small>';});
