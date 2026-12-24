@@ -544,20 +544,21 @@ function scatter(n,high){
 function fieldCount(){let n=0;for(const b of balls)if(!b.gone&&!b.won)n++;return n;}
 
 // ================= 聲音（全部用程式合成）=================
-let AC=null,MG=null,mot=null,muted=false,bgmT=0,bgmI=0;
+let AC=null,MG=null,BG=null,mot=null,muted=false,bgmT=0,bgmI=0;
+const BGM_VOL=4;   // 背景音樂自己一軌，音量是原本的 4 倍（原本旋律只有音效的四分之一，太小聲）；音效不經過這一軌
 const mf=m=>440*Math.pow(2,(m-69)/12);
 const MEL=[76,79,84,79,81,79,76,0,77,81,84,81,79,0,76,0,74,77,81,77,79,76,72,0,74,76,77,74,79,0,0,0,
            76,79,84,79,81,79,76,0,77,81,84,81,86,0,84,0,81,84,81,79,77,76,74,0,72,76,79,76,72,0,0,0];
 const BAS=[48,55,53,55,50,55,43,55,48,55,53,55,50,43,48,48];
-function note(f,t,d,type,v){if(!AC)return null;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||0.1,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+0.03);return o;}
+function note(f,t,d,type,v,out){if(!AC)return null;const o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||0.1,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(out||MG);o.start(t);o.stop(t+d+0.03);return o;}
 function bgm(){if(!AC||AC.state!=='running')return;if(bgmT<AC.currentTime)bgmT=AC.currentTime+0.05;
-  while(bgmT<AC.currentTime+0.4){const m=MEL[bgmI%MEL.length];if(m)note(mf(m),bgmT,0.17,'square',0.024);
-    if(bgmI%2===0)note(mf(BAS[(bgmI>>1)%BAS.length]),bgmT,0.3,'triangle',0.05);bgmT+=0.19;bgmI++;}}
+  while(bgmT<AC.currentTime+0.4){const m=MEL[bgmI%MEL.length];if(m)note(mf(m),bgmT,0.17,'square',0.024,BG);
+    if(bgmI%2===0)note(mf(BAS[(bgmI>>1)%BAS.length]),bgmT,0.3,'triangle',0.05,BG);bgmT+=0.19;bgmI++;}}
 function audioInit(){
   if(AC){if(AC.state==='suspended')AC.resume();return;}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-  try{AC=new A();MG=AC.createGain();MG.gain.value=muted?0:0.6;MG.connect(AC.destination);
+  try{AC=new A();MG=AC.createGain();MG.gain.value=muted?0:0.6;MG.connect(AC.destination);BG=AC.createGain();BG.gain.value=BGM_VOL;BG.connect(MG);
     const o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o.type='sawtooth';o.frequency.value=84;f.type='lowpass';f.frequency.value=420;g.gain.value=0;o.connect(f);f.connect(g);g.connect(MG);o.start();mot={o,g};
     bgmT=AC.currentTime+0.1;setInterval(bgm,120);}catch(e){AC=null;}
 }
@@ -1042,7 +1043,7 @@ function frame(now){
   visuals(dt,now);if(BD.on||BD.busy)bodyDraw(now);renderer.render(scene,cam);requestAnimationFrame(frame);
 }
 // 測試用：在主控台可以快轉、自動瞄準
-window.__game={S,IN,DBG,BD,DM,demoStart,demoStop,bodyFeed,bodyStart,bodyStop,bodyToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
+window.__game={S,IN,DBG,BD,DM,demoStart,demoStop,audioInit,sfx,mute,get audio(){return{AC,MG,BG,muted,BGM_VOL};},bodyFeed,bodyStart,bodyStop,bodyToggle,get balls(){return balls;},insertCoin,pressGo,setView,reset,tick,setSize,resetOn,get size(){return SIZE;},
   dmaxAt(p){return dropMax(p);},tipX(){const lz=CZ0-PIVZ-S.d-130*CS;return [cpx(0,lz),cpy(0,lz)];},
   get dims(){return{SIZE,OPEN,VDOWN,CS,PS,HMX,X0,X1,Y0,Y1,YC,ZFL,FTOP,HOLE_X,HOLE_Y,WX,WY0,WY1,CZ0,CZ1,PIVZ,SL0,NBALL,REFILL,VMAX,NEAR};},
   fast(sec){const n=Math.round(sec*240);for(let i=0;i<n;i++)tick(HS);},
